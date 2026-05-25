@@ -1,0 +1,2 @@
+Replace this file with your actual PDF: rename your CV to "resume.pdf" and place it in /public.
+The site links to /resume.pdf throughout.
