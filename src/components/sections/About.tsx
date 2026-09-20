@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { useState } from "react";
+import GitJourney from "@/components/sections/GitJourney";
 import SectionHeader from "@/components/ui/SectionHeader";
 import { profile, stats, certifications, education } from "@/data/profile";
 import { Award, GraduationCap, MapPin, Mail, Building2, Plane, BookOpen, Briefcase, Sparkles } from "lucide-react";
@@ -69,6 +70,7 @@ const chapters: Chapter[] = [
 ];
 
 export default function About() {
+  const [view, setView] = useState<"story" | "git">("story");
   const [active, setActive] = useState<string>("hastings");
   const activeChapter = chapters.find((c) => c.id === active) || chapters[0];
 
@@ -88,7 +90,7 @@ export default function About() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.7 }}
-            className="glass gradient-border lg:col-span-2 rounded-3xl p-8"
+            className="glass gradient-border lg:col-span-2 min-w-0 rounded-3xl p-5 sm:p-8"
           >
             <div className="mb-2 flex items-center gap-2">
               <Plane className="h-4 w-4 text-accent-cyan" />
@@ -100,6 +102,18 @@ export default function About() {
               <span className="text-white/60">One mission — make data make sense.</span>
             </h3>
 
+            <div className="mt-6 inline-flex flex-wrap gap-1 rounded-xl border border-white/10 bg-black/20 p-1" role="group" aria-label="Journey view">
+              {([
+                { id: "story", label: "Story", hint: "Non-technical" },
+                { id: "git", label: "Git journey", hint: "Technical" }
+              ] as const).map((option) => (
+                <button key={option.id} type="button" aria-pressed={view === option.id} aria-controls="journey-view" onClick={() => setView(option.id)} className={`rounded-lg px-4 py-2 text-left transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-cyan ${view === option.id ? "bg-white/10 text-white shadow-sm" : "text-white/50 hover:bg-white/5 hover:text-white"}`}>
+                  <span className="block text-sm font-medium">{option.label}</span><span className="block font-mono text-[10px] opacity-60">{option.hint}</span>
+                </button>
+              ))}
+            </div>
+            <div id="journey-view">
+            {view === "git" ? <GitJourney /> : <>
             <p className="mt-4 text-white/70">
               Microsoft Certified Data Engineer specialising in cloud-based ETL
               workflows, scalable data pipelines, and turning data into business
@@ -179,6 +193,8 @@ export default function About() {
               <p className="mt-3 text-sm text-white/80">{activeChapter.full}</p>
             </motion.div>
 
+            </>}
+            </div>
             <div className="mt-6 flex flex-wrap items-center gap-4 text-sm text-white/60">
               <span className="inline-flex items-center gap-2">
                 <MapPin className="h-4 w-4" /> {profile.location}
@@ -199,7 +215,7 @@ export default function About() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.7, delay: 0.1 }}
-            className="grid grid-cols-2 gap-3"
+            className={`grid grid-cols-2 gap-3 ${view === "git" ? "self-start" : ""}`}
           >
             {stats.map((s) => (
               <div key={s.label} className="glass rounded-2xl p-5">
