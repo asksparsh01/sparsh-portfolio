@@ -10,7 +10,7 @@ export default function Projects() {
     <section id="projects" className="relative px-6 py-32">
       <div className="container mx-auto max-w-7xl">
         <SectionHeader
-          eyebrow="04 / Selected work"
+          eyebrow="03 / Selected work"
           title="Products & projects."
           subtitle="Each one shipped with measurable outcomes — speed, scale, or accuracy."
         />

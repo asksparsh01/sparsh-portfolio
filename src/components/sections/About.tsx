@@ -26,9 +26,9 @@ const chapters: Chapter[] = [
     icon: Sparkles,
     accent: "#a3ff5c",
     short:
-      "Building cross-asset analytics across 3M+ insurance policies — bike, van, car, home.",
+      "Turning pricing-factor data into curated datasets and cutting onboarding time from four days to one.",
     full:
-      "Today, at Hastings Direct, I work on the Pricing & Analytics team — designing dbt transformation models, ADF pipelines, and CI/CD on Azure DevOps. I integrated multi-product insurance data across 50+ tables, optimised 5,000+ rating factors, and cut a critical Python pipeline from 2.5h to 1h. Awarded Best Newcomer for impact within the team."
+      "Today, at Hastings Direct, I work on the Underwriting Data Engineering team. I build pipelines to ingest, transform, and load pricing-factor data into the curated layer, making it ready to support pricing decisions. My biggest win has been automating repetitive manual tasks to reduce pricing-factor onboarding time from four days to one — a 75% reduction. I was also awarded Best Newcomer for my contribution to the team."
   },
   {
     id: "assentian",

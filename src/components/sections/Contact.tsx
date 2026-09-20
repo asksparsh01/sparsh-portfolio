@@ -40,7 +40,7 @@ export default function Contact() {
     <section id="contact" className="relative px-6 py-32">
       <div className="container mx-auto max-w-7xl">
         <SectionHeader
-          eyebrow="05 / Let's build"
+          eyebrow="04 / Let's build"
           title="Get in touch."
           subtitle="Open to data engineering roles in the UK and remote."
         />
