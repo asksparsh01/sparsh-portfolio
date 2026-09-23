@@ -30,7 +30,7 @@ export default function Contact() {
     {
       icon: CalendarClock,
       label: "Book a chat",
-      value: "30 minutes to connect",
+      value: "15 minutes to connect",
       href: profile.links.calendly,
       accent: "#fbbf24"
     },
@@ -95,7 +95,7 @@ export default function Contact() {
                   className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-semibold text-black transition hover:bg-cyan-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
                   data-cursor="hover"
                 >
-                  <CalendarClock className="h-4 w-4" /> Book a 30-minute chat
+                  <CalendarClock className="h-4 w-4" /> Book a 15-minute chat
                   <ArrowUpRight className="h-4 w-4" />
                 </a>
               )}

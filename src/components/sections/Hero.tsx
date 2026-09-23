@@ -115,7 +115,7 @@ export default function Hero() {
           >
             <CalendarClock className="h-5 w-5 shrink-0 text-accent-cyan" />
             <span>
-              <span className="block font-semibold text-white">Let’s connect · 30-minute chat</span>
+              <span className="block font-semibold text-white">Let’s connect · 15-minute chat</span>
               <span className="mt-0.5 block text-xs text-white/60">Master’s in the UK guidance, networking & ideas</span>
             </span>
           </a>
