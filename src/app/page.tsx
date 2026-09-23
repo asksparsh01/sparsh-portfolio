@@ -11,7 +11,6 @@ import Projects from "@/components/sections/Projects";
 import Contact from "@/components/sections/Contact";
 import Assistant from "@/components/assistant/Assistant";
 import RecruiterModal from "@/components/recruiter/RecruiterModal";
-import Loader from "@/components/effects/Loader";
 
 // Three.js bg should not run on SSR
 const ParticleField = dynamic(
@@ -24,7 +23,6 @@ export default function HomePage() {
 
   return (
     <>
-      <Loader />
       <ParticleField />
       <Navbar onRecruiterMode={() => setRecruiterOpen(true)} />
 

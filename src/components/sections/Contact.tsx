@@ -28,6 +28,13 @@ export default function Contact() {
       accent: "#22d3ee"
     },
     {
+      icon: CalendarClock,
+      label: "Book a chat",
+      value: "30 minutes to connect",
+      href: profile.links.calendly,
+      accent: "#fbbf24"
+    },
+    {
       icon: Github,
       label: "GitHub",
       value: "github.com/sparsh009",
@@ -40,9 +47,9 @@ export default function Contact() {
     <section id="contact" className="relative px-6 py-32">
       <div className="container mx-auto max-w-7xl">
         <SectionHeader
-          eyebrow="04 / Let's build"
+          eyebrow="04 / Let's connect"
           title="Get in touch."
-          subtitle="Open to data engineering roles in the UK and remote."
+          subtitle="Good conversations can lead to great things."
         />
 
         <div className="grid gap-6 lg:grid-cols-3">
@@ -54,19 +61,28 @@ export default function Contact() {
             transition={{ duration: 0.7 }}
             className="glass-strong gradient-border relative overflow-hidden rounded-3xl p-8 lg:col-span-2"
           >
-            <div className="absolute -right-20 -top-20 h-64 w-64 rounded-full bg-accent/30 blur-3xl" />
+            <div className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-accent/30 blur-3xl" />
             <h3 className="font-display text-3xl font-bold sm:text-4xl">
-              Let's design <span className="text-gradient-aurora">what's next.</span>
+              A conversation. <span className="text-gradient-aurora">New possibilities.</span>
             </h3>
             <p className="mt-3 max-w-lg text-white/70">
-              Whether it's a medallion lakehouse, a real-time CDC pipeline, or
-              an AI agent — happy to chat about it.
+              Thinking about a master's in the UK? Want to talk data engineering,
+              explore an idea, or simply grow your network? I'd love to hear from
+              you. Bring your questions, your curiosity, or just say hello.
             </p>
+
+            <div className="mt-5 flex flex-wrap gap-2" aria-label="Conversation topics">
+              {["Master’s in the UK", "Networking", "Data & AI", "Ideas & collaborations"].map((topic) => (
+                <span key={topic} className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-white/60">
+                  {topic}
+                </span>
+              ))}
+            </div>
 
             <div className="mt-6 flex flex-wrap gap-3">
               <a
                 href={`mailto:${profile.email}`}
-                className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-semibold text-black transition hover:scale-[1.02]"
+                className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-5 py-3 text-sm text-white transition hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
                 data-cursor="hover"
               >
                 <Mail className="h-4 w-4" /> Email me
@@ -76,13 +92,17 @@ export default function Contact() {
                   href={profile.links.calendly}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-5 py-3 text-sm text-white transition hover:bg-white/10"
+                  className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-semibold text-black transition hover:bg-cyan-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
                   data-cursor="hover"
                 >
-                  <CalendarClock className="h-4 w-4" /> Book a call
+                  <CalendarClock className="h-4 w-4" /> Book a 30-minute chat
+                  <ArrowUpRight className="h-4 w-4" />
                 </a>
               )}
             </div>
+            <p className="mt-4 text-xs text-white/45">
+              Pick an available time that works for you on Calendly.
+            </p>
           </motion.div>
 
           {/* Quick contact tile */}

@@ -3,10 +3,10 @@
 import dynamic from "next/dynamic";
 import { motion, AnimatePresence } from "framer-motion";
 import { useEffect, useState } from "react";
-import { ArrowDown, Sparkles, Play, Database, Terminal } from "lucide-react";
+import { ArrowDown, Sparkles, Play, Database, Terminal, CalendarClock } from "lucide-react";
 import { profile } from "@/data/profile";
 
-const HumanAvatar = dynamic(() => import("@/components/avatar/HumanAvatar"), {
+const CoderAvatar = dynamic(() => import("@/components/avatar/CoderAvatar"), {
   ssr: false,
   loading: () => (
     <div className="flex h-[300px] w-[300px] items-center justify-center sm:h-[380px] sm:w-[380px] md:h-[440px] md:w-[440px]">
@@ -106,6 +106,19 @@ export default function Hero() {
           </motion.p>
 
           {/* Interactive code storytelling */}
+          <a
+            href={profile.links.calendly}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-5 inline-flex items-center gap-3 rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm transition hover:border-accent-cyan/40 hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+            data-cursor="hover"
+          >
+            <CalendarClock className="h-5 w-5 shrink-0 text-accent-cyan" />
+            <span>
+              <span className="block font-semibold text-white">Let’s connect · 30-minute chat</span>
+              <span className="mt-0.5 block text-xs text-white/60">Master’s in the UK guidance, networking & ideas</span>
+            </span>
+          </a>
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -146,7 +159,7 @@ export default function Hero() {
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 1, delay: 0.2 }}
           >
-            <HumanAvatar speaking={false} />
+            <CoderAvatar speaking={false} />
           </motion.div>
         </div>
       </div>

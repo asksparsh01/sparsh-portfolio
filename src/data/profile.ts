@@ -11,7 +11,7 @@ export const profile = {
     linkedin: "https://linkedin.com/in/sparsh09",
     github: "https://github.com/sparsh009",
     resume: "/resume.pdf",
-    calendly: process.env.NEXT_PUBLIC_CALENDLY_URL || ""
+    calendly: "https://calendly.com/sparsh-edu9/30min"
   },
   tagline:
     "Microsoft Certified Data Engineer building scalable Azure-native data platforms.",

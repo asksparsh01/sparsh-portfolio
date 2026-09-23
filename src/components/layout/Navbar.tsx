@@ -4,7 +4,7 @@ import { motion, useScroll, useMotionValueEvent } from "framer-motion";
 import Link from "next/link";
 import { useState } from "react";
 import { profile } from "@/data/profile";
-import { Briefcase } from "lucide-react";
+import { Briefcase, CalendarClock } from "lucide-react";
 
 const links = [
   { href: "#about", label: "About" },
@@ -61,6 +61,17 @@ export default function Navbar({
           ))}
         </nav>
 
+        <div className="flex items-center gap-2">
+          <a
+            href={profile.links.calendly}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 rounded-full bg-white px-3 py-2 text-xs font-semibold text-black transition hover:bg-cyan-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:px-4"
+            data-cursor="hover"
+          >
+            <CalendarClock className="h-3.5 w-3.5" />
+            Book a chat
+          </a>
         <button
           onClick={onRecruiterMode}
           className="inline-flex items-center gap-2 rounded-full border border-accent/40 bg-accent/10 px-4 py-2 text-xs font-medium text-white transition hover:bg-accent/20"
@@ -70,6 +81,7 @@ export default function Navbar({
           <span className="hidden sm:inline">Recruiter Quick View</span>
           <span className="sm:hidden">Recruiter</span>
         </button>
+        </div>
       </div>
     </motion.header>
   );
